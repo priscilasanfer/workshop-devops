@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "workshop-devops-remote-backend-bucket"
+    bucket       = "416483225978-workshop-devops-bucket"
     key          = "eks-cluster/terraform.tfstate"
     region       = "us-east-1"
     use_lockfile = true

@@ -10,7 +10,7 @@ resource "aws_iam_role" "github" {
       }
       Condition = {
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:priscilasanfer/workshop-devops:*" 
+          "token.actions.githubusercontent.com:sub" = "repo:priscilasanfer/workshop-devops:*"
         }
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
@@ -22,7 +22,7 @@ resource "aws_iam_role" "github" {
 }
 
 resource "aws_iam_policy" "github" {
-  name        = "workshop-devops-github-policy"
+  name = "workshop-devops-github-policy"
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -35,16 +35,16 @@ resource "aws_iam_policy" "github" {
         Effect   = "Allow"
         Resource = "*"
       },
-       {
+      {
         Sid = "AllowPushPull"
         Action = [
-            "ecr:BatchGetImage",
-            "ecr:BatchCheckLayerAvailability",
-            "ecr:CompleteLayerUpload",
-            "ecr:GetDownloadUrlForLayer",
-            "ecr:InitiateLayerUpload",
-            "ecr:PutImage",
-            "ecr:UploadLayerPart"
+          "ecr:BatchGetImage",
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:CompleteLayerUpload",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:InitiateLayerUpload",
+          "ecr:PutImage",
+          "ecr:UploadLayerPart"
         ]
         Effect   = "Allow"
         Resource = aws_ecr_repository.this[*].arn
